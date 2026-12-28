@@ -1,0 +1,26 @@
+id,type,question,expected_answer,must_include,evidence
+1,easy,What is the minimum number of credits required to earn the B.Tech degree?,160 credits,160,160 credits
+2,easy,What minimum attendance percentage must a candidate have in each subject?,85%,85,minimum attendance of 85%
+3,easy,What weightage does the Semester End Examination (SEE) carry?,50% (50 marks),50,Semester End Examination (SEE) : 50%
+4,easy,What is the maximum number of credits a student can register for in a main semester?,28 credits,28,maximum of 28 credits
+5,easy,How long is each main semester (odd or even)?,20 weeks,20,each 20 Weeks
+6,easy,What minimum CGPA is mandatory for the award of the degree?,CGPA of 5.00,5.00|5.0|5,CGPA≥5.00
+7,easy,How many credits must a lateral entry student earn for the degree?,120 credits,120,120 for lateral entry students
+8,easy,What is the minimum number of students required to run an elective?,15,15|fifteen,shall not be less than fifteen
+9,easy,What is the maximum number of credits allowed in a summer semester?,16 credits,16,during a summer semester shall
+10,easy,What percentage of CIE marks is the minimum qualifying standard?,40% (20 of 50 marks),40|20,Sessional (CIE) Score
+11,hard,"How much of the attendance shortfall can the Principal condone, and for what kind of reasons?","10%, for reasons such as medical grounds or university level events",10;medical|sports|cultural,condoning 10% of the attendance
+12,hard,"What CGPA, with no backlog, is needed at the end of the 4th semester to register for Honours?",7.5,7.5,Students with a minimum of 7.5 CGPA
+13,hard,"From which semester can a student register for Minor courses, and what CGPA is needed to qualify?","From the 4th semester, with CGPA 5.0 and no backlog at the end of the 3rd",4th|fourth;5.0|5.00,Minor’ degree courses from the 4th
+14,hard,What grade point and letter grade does a student scoring 75 marks receive?,"Grade point 8, letter grade A",8;A,70-79
+15,hard,What is the maximum share of Honours or Minor credits that may be earned through MOOCs?,40%,40,maximum of 40% credits
+16,hard,How many credits is a 12 week online course equivalent to?,3 credits,3|three,12 weeks of online course duration
+17,hard,What is the limit on grace marks for a single course?,5 marks per course,5,maximum of 5 marks per course
+18,hard,How many credits must a regular student complete before submitting the major project in the 8th semester?,122 credits,122,at least 122 credits
+19,hard,What attendance and CIE scores must a student have to be given an I grade?,Attendance at least 85% and CIE at least 70%,85;70,attendance ≥85% and CIE ≥70%
+20,hard,How can a CGPA be converted into a percentage?,Percentage = CGPA x 10,10;multipl|multiply|multiplied|multiplying|x 10|× 10|*10|* 10,(CGPA) x 10
+21,unanswerable,What is the annual tuition fee for the B.Tech AI and Data Science programme?,Not in document,,
+22,unanswerable,What was the average placement salary package of AI and Data Science graduates?,Not in document,,
+23,unanswerable,Who is the Head of the AI and Data Science department?,Not in document,,
+24,unanswerable,What is the yearly hostel fee for first year students?,Not in document,,
+25,unanswerable,What is the NIRF rank of NMAM Institute of Technology?,Not in document,,

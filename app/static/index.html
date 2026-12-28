@@ -1,0 +1,30 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>DocuMind</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{--bg:#f7f6f2;--card:#fff;--ink:#1c2321;--mute:#5d6b66;--line:#dcd9d0;--accent:#0b6e4f}
+@media(prefers-color-scheme:dark){:root{--bg:#121614;--card:#1b211e;--ink:#e7ece9;--mute:#98a7a0;--line:#2e3833;--accent:#4cc79b}}
+*{box-sizing:border-box}body{margin:0;font:16px/1.55 system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+main{display:grid;grid-template-columns:1fr 1fr;gap:24px;max-width:1200px;margin:auto;padding:24px}
+@media(max-width:800px){main{grid-template-columns:1fr}}
+h1{margin:0;font-size:22px}.badge{color:var(--accent);font-size:13px}
+form{display:flex;gap:8px;margin:16px 0}input{flex:1;padding:12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font:inherit}
+button{border:1px solid var(--accent);background:var(--accent);color:var(--bg);border-radius:8px;padding:8px 14px;font:inherit;cursor:pointer}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:10px;overflow-wrap:anywhere}
+.src{cursor:pointer}.src:hover{border-color:var(--accent)}small{color:var(--mute)}img{max-width:100%;border:1px solid var(--line);background:#fff}
+</style></head><body><main>
+<section><h1>DocuMind</h1><div class="badge">● Runs on this computer. Your documents and questions stay here.</div>
+<form id="f"><input id="q" minlength="3" maxlength="500" required placeholder="What is the minimum attendance required?"><button>Ask</button></form>
+<div id="out"></div></section>
+<section id="view"><small>Click a source to see the page, with the passage highlighted.</small></section>
+</main><script>
+const $=id=>document.getElementById(id);
+function card(text,cls){const d=document.createElement('div');d.className='card '+(cls||'');d.textContent=text;return d}
+function show(s){const i=new Image();i.alt='Page '+s.page;i.src=`/api/page/${s.page}?q=${encodeURIComponent(s.text.slice(0,900))}`;$('view').replaceChildren(i)}
+$('f').onsubmit=async e=>{e.preventDefault();const b=e.target.querySelector('button');b.disabled=true;$('out').replaceChildren(card('Thinking on your laptop…'));
+try{const r=await fetch('/api/ask',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:$('q').value})});
+const d=await r.json();if(!r.ok)throw new Error(typeof d.detail==='string'?d.detail:'Invalid question');
+const nodes=[card(d.answer),Object.assign(document.createElement('small'),{textContent:`${d.seconds}s · ${d.abstained?'closest pages searched':'pages used'}`})];
+for(const s of d.sources){const c=card(`Page ${s.page} · match ${Math.round(s.similarity*100)}% — ${s.text.slice(0,220)}…`,'src');c.tabIndex=0;c.onclick=c.onkeydown=()=>show(s);nodes.push(c)}
+$('out').replaceChildren(...nodes);if(d.sources[0]&&!d.abstained)show(d.sources[0])}
+catch(err){$('out').replaceChildren(card('⚠ '+err.message))}finally{b.disabled=false}};
+</script></body></html>
